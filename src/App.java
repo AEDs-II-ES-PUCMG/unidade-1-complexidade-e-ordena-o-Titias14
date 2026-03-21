@@ -42,7 +42,6 @@ public class App {
         Integer[] vetor = gerarVetorObjetos(tam);
 
         BubbleSort<Integer> bolha = new BubbleSort<>();
-
         Integer[] vetorOrdenadoBolha = bolha.ordenar(vetor);
 
         System.out.println("\nVetor ordenado método Bolha:");
@@ -50,9 +49,20 @@ public class App {
         System.out.println("Movimentações: " + bolha.getMovimentacoes());
         System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
 
-        /* TO DO
-        *Fazer a implementacao do restante do main para a ordenacao 
-        *  com os algoritmos InsertionSort e SelectionSort
-        */
+        InsertionSort<Integer> insercao = new InsertionSort<>();
+        Integer[] vetorOrdenadoInsercao = insercao.ordenar(vetor);
+
+        System.out.println("\nVetor ordenado método Inserção:");
+        System.out.println("Comparações: " + insercao.getComparacoes());
+        System.out.println("Movimentações: " + insercao.getMovimentacoes());
+        System.out.println("Tempo de ordenação (ms): " + insercao.getTempoOrdenacao());
+
+        SelectionSort<Integer> selecao = new SelectionSort<>();
+        Integer[] vetorOrdenadoSelecao = selecao.ordenar(vetor);
+
+        System.out.println("\nVetor ordenado método Seleção:");
+        System.out.println("Comparações: " + selecao.getComparacoes());
+        System.out.println("Movimentações: " + selecao.getMovimentacoes());
+        System.out.println("Tempo de ordenação (ms): " + selecao.getTempoOrdenacao());
     }
 }
