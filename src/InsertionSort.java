@@ -1,6 +1,8 @@
 import java.util.Arrays;
 
-public class InsertionSort<T extends Comparable<T>> implements IOrdenador<T> {
+public class InsertionSort<T extends Comparable<T>>
+implements IOrdenador<T>{
+
     private int comparacoes;
     private int movimentacoes;
     private double tempoOrdenacao;
@@ -24,39 +26,53 @@ public class InsertionSort<T extends Comparable<T>> implements IOrdenador<T> {
     }
 
     private void iniciar(){
-        this.comparacoes = 0;
-        this.movimentacoes = 0;
-        this.inicio = System.nanoTime();
+        comparacoes = 0;
+        movimentacoes = 0;
+        inicio = System.nanoTime();
     }
 
     private void terminar(){
-        this.tempoOrdenacao = (System.nanoTime() - this.inicio) * nanoToMilli;
-    }
-
-    private void swap(int x, int y, T[] vetor) {
-        T temp = vetor[x];
-        vetor[x] = vetor[y];
-        vetor[y] = temp;
-        movimentacoes+=3;
+        tempoOrdenacao =
+        (System.nanoTime() - inicio) * nanoToMilli;
     }
 
     @Override
     public T[] ordenar(T[] dados) {
-        T[] dadosOrdenados = Arrays.copyOf(dados, dados.length);
+
+        T[] dadosOrdenados =
+        Arrays.copyOf(dados, dados.length);
+
         int tamanho = dadosOrdenados.length;
+
         iniciar();
-        for (int i = 1; i < tamanho; i++) {
+
+        // Começa da posição 1
+        for(int i = 1; i < tamanho; i++){
+
+            // Elemento atual
             T temp = dadosOrdenados[i];
+
             int j = i - 1;
-            while (j >= 0 && dadosOrdenados[j].compareTo(temp) > 0) {
-                dadosOrdenados[j+1] = dadosOrdenados[j];
+
+            // Move maiores para direita
+            while(j >= 0 &&
+            dadosOrdenados[j].compareTo(temp) > 0){
+
+                dadosOrdenados[j+1] =
+                dadosOrdenados[j];
+
                 j--;
-                this.comparacoes++;
-                this.movimentacoes++;            
+
+                comparacoes++;
+                movimentacoes++;
             }
+
+            // Insere posição correta
             dadosOrdenados[j+1] = temp;
-        }	
+        }
+
         terminar();
+
         return dadosOrdenados;
     }
 }
